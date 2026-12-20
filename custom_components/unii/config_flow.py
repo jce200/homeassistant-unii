@@ -17,6 +17,7 @@ from homeassistant.const import CONF_HOST, CONF_PORT, CONF_TYPE
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import format_mac
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -27,7 +28,15 @@ from homeassistant.helpers.selector import (
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from unii import DEFAULT_PORT, UNiiEncryptionError, UNiiLocal
 
-from .const import CONF_SHARED_KEY, CONF_TYPE_LOCAL, CONF_USER_CODE, DOMAIN
+from .const import (
+    CONF_FIRMWARE_ONLINE,
+    CONF_MODULE_VERSIONS,
+    CONF_SHARED_KEY,
+    CONF_TYPE_LOCAL,
+    CONF_USER_CODE,
+    DOMAIN,
+)
+from .firmware import parse_inventory
 
 _LOGGER: Final = logging.getLogger(__name__)
 
@@ -284,6 +293,10 @@ class UNiiOptionsFlowHandler(OptionsFlow):
     OPTIONS_SCHEMA = vol.Schema(
         {
             vol.Optional(CONF_USER_CODE): TextSelector(),
+            vol.Optional(CONF_FIRMWARE_ONLINE, default=False): BooleanSelector(),
+            vol.Optional(CONF_MODULE_VERSIONS): TextSelector(
+                TextSelectorConfig(multiline=True)
+            ),
         }
     )
 
@@ -294,7 +307,11 @@ class UNiiOptionsFlowHandler(OptionsFlow):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            self.OPTIONS_SCHEMA(user_input)
+            user_input = self.OPTIONS_SCHEMA(user_input)
+            try:
+                parse_inventory(user_input.get(CONF_MODULE_VERSIONS, ""))
+            except ValueError:
+                errors[CONF_MODULE_VERSIONS] = "invalid_firmware_inventory"
 
             user_code = user_input.get(CONF_USER_CODE)
             if user_code is not None:

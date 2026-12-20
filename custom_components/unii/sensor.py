@@ -26,6 +26,7 @@ from unii import (
 )
 
 from . import DOMAIN, UNiiCoordinator
+from .firmware_entity import FirmwareEntity, async_setup_firmware
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -85,6 +86,36 @@ async def async_setup_entry(
         )
 
     async_add_entities(entities)
+    await async_setup_firmware(
+        hass, config_entry, async_add_entities, UNiiFirmwareStatus
+    )
+
+
+class UNiiFirmwareStatus(FirmwareEntity, SensorEntity):
+    """Show whether installed firmware is equal, lower or higher."""
+
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["current", "update_available", "installed_newer"]
+
+    @property
+    def native_value(self) -> str | None:
+        return self.firmware_status
+
+    @property
+    def icon(self) -> str:
+        return {
+            "current": "mdi:check-circle-outline",
+            "update_available": "mdi:arrow-up-circle-outline",
+            "installed_newer": "mdi:information-outline",
+        }.get(self.firmware_status, "mdi:help-circle-outline")
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        return {
+            **super().extra_state_attributes,
+            "installed_version": self.installed_version,
+            "latest_version": self.latest_version,
+        }
 
 
 class UNiiSensor(CoordinatorEntity, SensorEntity):

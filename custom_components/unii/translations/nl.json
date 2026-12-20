@@ -32,9 +32,18 @@
 			"init": {
 				"title": "UNii instellingen",
 				"data": {
-          "user_code": "Gebruikerscode"
+					"user_code": "Gebruikerscode",
+					"firmware_online": "Dagelijks online controleren op UNii-firmware",
+					"module_versions": "Geïnstalleerde moduleversies (optioneel)"
+				},
+				"data_description": {
+					"firmware_online": "Haalt de versielijst van UNii Manager op. Er worden geen installatiegegevens verstuurd.",
+					"module_versions": "Alleen voor online controle. Eén regel per type, bijvoorbeeld io=2.3.0,2.3.0 of keypad=2.8.5. Werk dit veld bij na vervanging of een upgrade."
 				}
 			}
+		},
+		"error": {
+			"invalid_firmware_inventory": "Controleer het type en de versies. Gebruik één regel per type, bijvoorbeeld io=2.3.0,2.3.0."
 		}
 	},
 	"device": {
@@ -43,6 +52,18 @@
 		}
 	},
     "entity": {
+        "update": {
+            "module": {"name": "Firmware {family} nr. {number}"},
+            "panel": {
+                "name": "Firmware centrale"
+            },
+            "io": {
+                "name": "Firmware I/O-module {revision}.x nr. {number}"
+            },
+            "keypad": {
+                "name": "Firmware bedienpaneel {revision}.x nr. {number}"
+            }
+        },
     	"alarm_control_panel": {
     		"section": {
     			"name": "Sectie {section_number}"
@@ -54,6 +75,38 @@
     		}
     	},
     	"sensor": {
+            "panel": {
+                "name": "Firmwarestatus centrale",
+                "state": {
+                    "current": "🟢 Actueel",
+                    "update_available": "🟠 Update beschikbaar",
+                    "installed_newer": "🔵 Afwijkende firmware"
+                }
+            },
+            "io": {
+                "name": "Firmwarestatus I/O-module {revision}.x nr. {number}",
+                "state": {
+                    "current": "🟢 Actueel",
+                    "update_available": "🟠 Update beschikbaar",
+                    "installed_newer": "🔵 Afwijkende firmware"
+                }
+            },
+            "keypad": {
+                "name": "Firmwarestatus bedienpaneel {revision}.x nr. {number}",
+                "state": {
+                    "current": "🟢 Actueel",
+                    "update_available": "🟠 Update beschikbaar",
+                    "installed_newer": "🔵 Afwijkende firmware"
+                }
+            },
+            "module": {
+                "name": "Firmwarestatus {family} nr. {number}",
+                "state": {
+                    "current": "🟢 Actueel",
+                    "update_available": "🟠 Update beschikbaar",
+                    "installed_newer": "🔵 Afwijkende firmware"
+                }
+            },
     		"input": {
     			"name": "Ingang {input_number}",
     			"state": {

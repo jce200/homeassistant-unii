@@ -26,6 +26,7 @@ PLATFORMS: list[Platform] = [
     # Platform.ALARM_CONTROL_PANEL,
     Platform.BINARY_SENSOR,
     Platform.SENSOR,
+    Platform.UPDATE,
     Platform.SWITCH,
     # Platform.SELECT,
     # Platform.NUMBER,
@@ -39,6 +40,7 @@ class UNiiCoordinator(DataUpdateCoordinator):
 
     unii: UNii = None
     device_info: DeviceInfo = None
+    firmware_coordinator: DataUpdateCoordinator | None = None
 
     def __init__(
         self,

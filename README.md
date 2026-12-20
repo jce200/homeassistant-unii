@@ -15,8 +15,37 @@ This integration is still in **beta** and **subject to change**. We're looking f
 - Status sections (armed, disarmed, alarm, exit timer, entry timer)
 - Arm and disarm sections
 - Connection status UNii panel
+- Optional read-only firmware checks for the panel and configured modules
 
 Section in alarm and fast input status update are only available for firmware version 2.17.x and above
+
+## Firmware updates
+
+Enable **Check for UNii firmware online daily** in the integration options.
+This is off by default. When enabled, Home Assistant retrieves the
+[UNii Manager release catalog](https://uniifirmwarestprod.blob.core.windows.net/unii/latest.json)
+over HTTPS on startup, when the firmware settings change and once a day with polling enabled.
+The server sees your public IP address. No panel identifiers, credentials or module settings are sent.
+The integration only reads the release list. Firmware installation remains in UNii Manager.
+
+The panel reports its installed version through the existing connection. For optional
+modules, enter one line per hardware family in **Installed module versions**, for example:
+
+```text
+io=2.3.0,2.3.0
+keypad=2.8.5
+```
+
+Use the family shown by UNii Manager. Supported keys are `io`, `ioRev5`, `ioRev6`,
+`keypad`, `keypadRev2`, `keypadRev3`, `lcdKeypad`, `knx`, `knxRev2`, `uwi`, `uwiRev2`,
+`doorController`, `doorControllerRev2`, `busExpander`, `fogModule` and `wiegand`.
+Keep devices in a consistent order within each family and edit their versions after upgrades.
+The first value corresponds to device 1 in that family. These numbers represent list positions.
+
+Each device gets an update entity and a status sensor. The sensor reports
+`current`, `update_available` or `installed_newer`. Only a newer catalog version
+triggers an update. Skipping an update leaves the sensor comparison visible.
+Unavailable data makes the comparison unavailable. Failed catalog checks retry after an hour.
 
 ## Hardware
 

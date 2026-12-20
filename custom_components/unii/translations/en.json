@@ -32,9 +32,18 @@
 			"init": {
 				"title": "UNii options",
 				"data": {
-					"user_code": "User code"
+					"user_code": "User code",
+					"firmware_online": "Check for UNii firmware online daily",
+					"module_versions": "Installed module versions (optional)"
+				},
+				"data_description": {
+					"firmware_online": "Fetches the UNii Manager release list without sending panel details.",
+					"module_versions": "Online only. One line per family, e.g. io=2.3.0,2.3.0 or keypad=2.8.5. Update after replacing or upgrading a module."
 				}
 			}
+		},
+		"error": {
+			"invalid_firmware_inventory": "Check family and versions. Use one line per family, e.g. io=2.3.0,2.3.0."
 		}
 	},
 	"device": {
@@ -43,6 +52,18 @@
 		}
 	},
     "entity": {
+        "update": {
+            "module": {"name": "{family} #{number} firmware"},
+            "panel": {
+                "name": "Panel firmware"
+            },
+            "io": {
+                "name": "I/O module {revision}.x #{number} firmware"
+            },
+            "keypad": {
+                "name": "Keypad {revision}.x #{number} firmware"
+            }
+        },
     	"alarm_control_panel": {
     		"section": {
     			"name": "Section {section_number}"
@@ -54,6 +75,38 @@
     		}
     	},
     	"sensor": {
+            "panel": {
+                "name": "Panel firmware status",
+                "state": {
+                    "current": "🟢 Up to date",
+                    "update_available": "🟠 Update available",
+                    "installed_newer": "🔵 Installed version higher"
+                }
+            },
+            "io": {
+                "name": "I/O module {revision}.x #{number} firmware status",
+                "state": {
+                    "current": "🟢 Up to date",
+                    "update_available": "🟠 Update available",
+                    "installed_newer": "🔵 Installed version higher"
+                }
+            },
+            "keypad": {
+                "name": "Keypad {revision}.x #{number} firmware status",
+                "state": {
+                    "current": "🟢 Up to date",
+                    "update_available": "🟠 Update available",
+                    "installed_newer": "🔵 Installed version higher"
+                }
+            },
+            "module": {
+                "name": "{family} #{number} firmware status",
+                "state": {
+                    "current": "🟢 Up to date",
+                    "update_available": "🟠 Update available",
+                    "installed_newer": "🔵 Installed version higher"
+                }
+            },
     		"input": {
     			"name": "Input {input_number}",
     			"state": {
